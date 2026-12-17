@@ -68,7 +68,7 @@
     "publish": null,
     "win": {
       "icon": "build/icon.ico",
-      "artifactName": "${productName}-${version}-win-${arch}.${ext}",
+      "artifactName": "Surround-X-${version}-win-${arch}.${ext}",
       "target": [
         {
           "target": "nsis",
@@ -95,7 +95,7 @@
       "installerHeaderIcon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "${productName}-${version}-portable-${arch}.exe"
+      "artifactName": "Surround-X-${version}-portable-${arch}.exe"
     }
   }
 }

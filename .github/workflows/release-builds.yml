@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+      - master
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -379,8 +382,14 @@ jobs:
           set -euo pipefail
           app_version="$(node -p "require('./package.json').version")"
           short_sha="${GITHUB_SHA::7}"
-          tag="v${app_version}-build.${GITHUB_RUN_NUMBER}-${short_sha}"
-          title="Surround X v${app_version} (Build #${GITHUB_RUN_NUMBER})"
+
+          if [[ "${GITHUB_REF:-}" == refs/tags/* ]]; then
+            tag="${GITHUB_REF_NAME}"
+            title="Surround X ${tag}"
+          else
+            tag="v${app_version}-build.${GITHUB_RUN_NUMBER}-${short_sha}"
+            title="Surround X v${app_version} (Build #${GITHUB_RUN_NUMBER})"
+          fi
 
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
           echo "title=${title}" >> "$GITHUB_OUTPUT"
@@ -388,13 +397,20 @@ jobs:
           echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
 
           cat <<EOF | sed 's/^          //' > release-notes.md
-          Automated build for **Surround X** \`v${app_version}\`.
+          ## Surround X — Cross-Platform Release
 
-          - **Build Number:** #${GITHUB_RUN_NUMBER}
+          Automated verified build for **Surround X** \`v${app_version}\`.
+
+          - **Build:** #${GITHUB_RUN_NUMBER}
           - **Commit:** \`${GITHUB_SHA}\`
-          - **Branch:** \`${GITHUB_REF_NAME}\`
+          - **Ref:** \`${GITHUB_REF_NAME}\`
 
-          ### Included Binaries
+          ### Downloads Included
+          - **Android (`.apk`):** Install directly on Android 7.0+ (includes background foreground service & native MediaStore export to \`Downloads/Surround X\`).
+          - **Windows Installer (`win-x64.exe`):** Full NSIS desktop installer with Start Menu & Desktop shortcuts.
+          - **Windows Portable (`portable-x64.exe`):** Zero-install standalone executable with hardware 5.1/7.1 output support.
+
+          ### Release Assets
           $(for f in release-assets/final/*; do echo "- \`$(basename "$f")\` ($(numfmt --to=iec-i --suffix=B "$(stat -c%s "$f")"))"; done)
           EOF
           cat release-notes.md

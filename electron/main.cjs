@@ -284,7 +284,7 @@ async function createMainWindow() {
     minWidth: 960,
     minHeight: 640,
     title: 'Surround X',
-    backgroundColor: '#07090E',
+    backgroundColor: '#050510',
     icon: iconPath,
     autoHideMenuBar: true,
     show: false,

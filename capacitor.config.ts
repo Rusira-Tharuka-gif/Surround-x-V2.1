@@ -4,11 +4,11 @@ const config: CapacitorConfig = {
   appId: 'com.surroundx.studio',
   appName: 'Surround X',
   webDir: 'dist',
-  backgroundColor: '#020C16',
+  backgroundColor: '#050510',
   plugins: {
     SplashScreen: {
       launchAutoHide: true,
-      backgroundColor: '#020C16',
+      backgroundColor: '#050510',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
     },
